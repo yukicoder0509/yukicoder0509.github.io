@@ -11,11 +11,16 @@ export default function Header() {
                 About
             </NavLink>
             <NavLink
-                to="/"
-                end
+                to="/projects"
                 className={({ isActive }) => (isActive ? "font-bold" : "")}
             >
                 Projects
+            </NavLink>
+            <NavLink
+                to="/talks"
+                className={({ isActive }) => (isActive ? "font-bold" : "")}
+            >
+                Talks
             </NavLink>
             <NavLink
                 to="/experience"
