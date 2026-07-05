@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet";
 import { Link } from "react-router";
-import { projects } from "../data/projects";
+import { projects } from "../data/loadProjects";
 
 export default function Projects() {
     return (
@@ -11,18 +11,18 @@ export default function Projects() {
             <div className="mx-auto mt-2.5 flex h-full max-w-5xl flex-col gap-4 px-5">
                 <h1 className="mb-5 text-3xl font-bold">Projects</h1>
                 <ul className="flex flex-col gap-4">
-                    {projects.map((proj) => (
+                    {projects.map((entry) => (
                         <li
-                            key={proj.id}
+                            key={entry.id}
                             className="rounded-xl bg-white/55 p-5"
                         >
                             <h2 className="text-xl font-semibold">
-                                {proj.title}
+                                {entry.meta.title}
                             </h2>
-                            <p className="italic">{proj.role}</p>
+                            <p className="italic">{entry.meta.role}</p>
                             <ul>
-                                <li className="mb-2">{proj.desc}</li>
-                                {proj.links.map((link) => (
+                                <li className="mb-2">{entry.meta.desc}</li>
+                                {entry.meta.links.map((link) => (
                                     <li key={link.url}>
                                         <GitHubLink
                                             url={link.url}
@@ -32,7 +32,7 @@ export default function Projects() {
                                 ))}
                             </ul>
                             <Link
-                                to={`/projects/${proj.id}`}
+                                to={`/projects/${entry.id}`}
                                 className="mt-2 inline-block text-sm text-blue-700 hover:font-semibold"
                             >
                                 View details →

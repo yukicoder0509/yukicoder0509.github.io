@@ -1,41 +1,51 @@
 import { Helmet } from "react-helmet";
 import { Link, Navigate, useParams } from "react-router";
-import { projects } from "../data/projects";
+import { projects } from "../data/loadProjects";
+import MarkdownContent from "../components/MarkdownContent";
 
 export default function ProjectDetail() {
     const { projectId } = useParams();
-    const project = projects.find((p) => p.id === projectId);
+    const entry = projects.find((p) => p.id === projectId);
 
-    if (!project) {
+    if (!entry) {
         return <Navigate to="/projects" replace />;
     }
 
     return (
         <>
             <Helmet>
-                <title>{project.title}</title>
+                <title>{entry.meta.title}</title>
             </Helmet>
             <div className="mx-auto mt-2.5 flex h-full max-w-5xl flex-col gap-4 px-5">
                 <Link to="/projects" className="hover:font-semibold">
                     ← Back to Projects
                 </Link>
-                <div
-                    className="flex aspect-[21/9] w-full items-center justify-center rounded-lg font-mono text-sm text-gray-500"
-                    style={{
-                        backgroundImage:
-                            "repeating-linear-gradient(135deg, #e5e7eb, #e5e7eb 10px, #f3f4f6 10px, #f3f4f6 20px)",
-                    }}
-                >
-                    project screenshot
-                </div>
-                <h1 className="text-3xl font-bold">{project.title}</h1>
-                <p className="italic">{project.role}</p>
-                <p>{project.desc}</p>
-                <div className="rounded-lg border border-dashed border-gray-400 p-4 font-mono text-sm text-gray-500">
-                    {project.details}
-                </div>
+                {entry.cover ? (
+                    <img
+                        src={entry.cover}
+                        alt={entry.meta.title}
+                        className="aspect-[21/9] w-full rounded-lg object-cover"
+                    />
+                ) : (
+                    <div
+                        className="flex aspect-[21/9] w-full items-center justify-center rounded-lg font-mono text-sm text-gray-500"
+                        style={{
+                            backgroundImage:
+                                "repeating-linear-gradient(135deg, #e5e7eb, #e5e7eb 10px, #f3f4f6 10px, #f3f4f6 20px)",
+                        }}
+                    >
+                        project screenshot
+                    </div>
+                )}
+                <h1 className="text-3xl font-bold">{entry.meta.title}</h1>
+                <p className="italic">{entry.meta.role}</p>
+                <p>{entry.meta.desc}</p>
+                <MarkdownContent
+                    markdown={entry.rawMarkdown}
+                    resolveImage={entry.resolveImage}
+                />
                 <ul>
-                    {project.links.map((link) => (
+                    {entry.meta.links.map((link) => (
                         <li key={link.url}>
                             <GitHubLink url={link.url} display={link.label} />
                         </li>
