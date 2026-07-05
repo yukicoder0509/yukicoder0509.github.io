@@ -2,7 +2,7 @@ import { NavLink } from "react-router";
 
 export default function Header() {
     return (
-        <div className="hidden h-20 w-full shrink-0 items-center justify-end gap-5 px-10 py-2.5 font-sans text-xl md:flex">
+        <div className="flex min-h-20 w-full shrink-0 flex-wrap items-center justify-end gap-x-5 gap-y-3 px-5 py-2.5 font-sans text-xl md:px-10">
             <NavLink
                 to="/"
                 end
