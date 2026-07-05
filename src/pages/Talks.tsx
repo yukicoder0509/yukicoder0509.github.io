@@ -14,15 +14,10 @@ export default function Talks() {
                     {talks.map((talk) => (
                         <li
                             key={talk.id}
-                            className="relative rounded-xl bg-white/55 p-5 transition-shadow hover:shadow-md"
+                            className="rounded-xl bg-white/55 p-5"
                         >
-                            <Link
-                                to={`/talks/${talk.id}`}
-                                className="absolute inset-0"
-                                aria-label={talk.title}
-                            />
                             <div
-                                className="relative mb-4 flex aspect-video max-w-[480px] items-center justify-center rounded-lg p-2 text-center font-mono text-sm text-gray-500"
+                                className="mb-4 flex aspect-video max-w-[480px] items-center justify-center rounded-lg p-2 text-center font-mono text-sm text-gray-500"
                                 style={{
                                     backgroundImage:
                                         "repeating-linear-gradient(135deg, #e5e7eb, #e5e7eb 10px, #f3f4f6 10px, #f3f4f6 20px)",
@@ -30,29 +25,32 @@ export default function Talks() {
                             >
                                 talk photo / slide cover
                             </div>
-                            <h2 className="relative text-xl font-semibold">
+                            <h2 className="text-xl font-semibold">
                                 {talk.title}
                             </h2>
-                            <p className="relative italic">
+                            <p className="italic">
                                 {talk.event} — {talk.date}
                             </p>
-                            <ul className="relative">
+                            <ul>
                                 {talk.links.map((link) => (
-                                    <li key={link.url} className="relative">
+                                    <li key={link.url}>
                                         <a
                                             href={link.url}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="relative hover:font-semibold"
+                                            className="hover:font-semibold"
                                         >
                                             {link.label}
                                         </a>
                                     </li>
                                 ))}
                             </ul>
-                            <div className="relative mt-2 text-sm text-blue-700">
+                            <Link
+                                to={`/talks/${talk.id}`}
+                                className="mt-2 inline-block text-sm text-blue-700 hover:font-semibold"
+                            >
                                 View details →
-                            </div>
+                            </Link>
                         </li>
                     ))}
                 </ul>

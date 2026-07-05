@@ -14,21 +14,16 @@ export default function Projects() {
                     {projects.map((proj) => (
                         <li
                             key={proj.id}
-                            className="relative rounded-xl bg-white/55 p-5 transition-shadow hover:shadow-md"
+                            className="rounded-xl bg-white/55 p-5"
                         >
-                            <Link
-                                to={`/projects/${proj.id}`}
-                                className="absolute inset-0"
-                                aria-label={proj.title}
-                            />
-                            <h2 className="relative text-xl font-semibold">
+                            <h2 className="text-xl font-semibold">
                                 {proj.title}
                             </h2>
-                            <p className="relative italic">{proj.role}</p>
-                            <ul className="relative">
+                            <p className="italic">{proj.role}</p>
+                            <ul>
                                 <li className="mb-2">{proj.desc}</li>
                                 {proj.links.map((link) => (
-                                    <li key={link.url} className="relative">
+                                    <li key={link.url}>
                                         <GitHubLink
                                             url={link.url}
                                             display={link.label}
@@ -36,9 +31,12 @@ export default function Projects() {
                                     </li>
                                 ))}
                             </ul>
-                            <div className="relative mt-2 text-sm text-blue-700">
+                            <Link
+                                to={`/projects/${proj.id}`}
+                                className="mt-2 inline-block text-sm text-blue-700 hover:font-semibold"
+                            >
                                 View details →
-                            </div>
+                            </Link>
                         </li>
                     ))}
                 </ul>
@@ -50,7 +48,7 @@ export default function Projects() {
 function GitHubLink({ url, display }: { url: string; display: string }) {
     return (
         <div className="flex">
-            <div className="relative flex scale-none items-center gap-1 transition-all duration-75 hover:font-semibold">
+            <div className="flex scale-none items-center gap-1 transition-all duration-75 hover:font-semibold">
                 <img
                     src="/github-mark.svg"
                     alt="GitHub Logo"
