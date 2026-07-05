@@ -17,11 +17,13 @@ export default function Talks() {
                             className="rounded-xl bg-white/55 p-5"
                         >
                             {entry.cover ? (
-                                <img
-                                    src={entry.cover}
-                                    alt={entry.meta.title}
-                                    className="mb-4 aspect-video w-full max-w-[480px] rounded-lg object-cover"
-                                />
+                                <div className="relative mb-4 aspect-video w-full max-w-[480px] overflow-hidden rounded-lg bg-gray-100">
+                                    <img
+                                        src={entry.cover}
+                                        alt={entry.meta.title}
+                                        className="absolute inset-0 h-full w-full object-contain"
+                                    />
+                                </div>
                             ) : (
                                 <div
                                     className="mb-4 flex aspect-video max-w-[480px] items-center justify-center rounded-lg p-2 text-center font-mono text-sm text-gray-500"

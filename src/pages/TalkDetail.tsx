@@ -21,11 +21,13 @@ export default function TalkDetail() {
                     ← Back to Talks
                 </Link>
                 {entry.cover ? (
-                    <img
-                        src={entry.cover}
-                        alt={entry.meta.title}
-                        className="aspect-[21/9] w-full rounded-lg object-cover"
-                    />
+                    <div className="relative aspect-[21/9] w-full overflow-hidden rounded-lg bg-gray-100">
+                        <img
+                            src={entry.cover}
+                            alt={entry.meta.title}
+                            className="absolute inset-0 h-full w-full object-contain"
+                        />
+                    </div>
                 ) : (
                     <div
                         className="flex aspect-[21/9] w-full items-center justify-center rounded-lg font-mono text-sm text-gray-500"

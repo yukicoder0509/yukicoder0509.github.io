@@ -12,7 +12,7 @@ const meta: TalkMeta = {
         },
         {
             label: "Recording",
-            url: "https://www.youtube.com/watch?v=0ZTTQj6GYNU&list=PLZ7seKKvYHdkLYGUjPVCwr5hIJEFhF4Xg",
+            url: "https://www.youtube.com/watch?v=YpCYk8zwF38&list=PLemTXpRsr741OQPrDAd4jzFJMz-9vbGtg&index=9",
         },
     ],
 };
